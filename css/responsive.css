@@ -1,0 +1,149 @@
+
+
+/* Large desktops — bump cards up a little */
+@media (min-width: 1200px) {
+  :root {
+    --card-w: 96px;
+    --card-h: 136px;
+    --card-font: 16px;
+    --tableau-offset-hidden:  20px;
+    --tableau-offset-visible: 32px;
+    --pile-min-h: 140px;
+  }
+
+  .game-root { padding: 28px 40px 48px; }
+}
+
+/* Medium desktops / large tablets */
+@media (max-width: 1199px) {
+  :root {
+    --card-w: 80px;
+    --card-h: 114px;
+    --card-font: 14px;
+    --tableau-offset-hidden:  17px;
+    --tableau-offset-visible: 26px;
+    --pile-min-h: 120px;
+  }
+
+  .game-root { padding: 20px 20px 36px; max-width: 980px; }
+}
+
+/* Tablets */
+@media (max-width: 899px) {
+  :root {
+    --card-w: 70px;
+    --card-h: 100px;
+    --card-font: 13px;
+    --tableau-offset-hidden:  15px;
+    --tableau-offset-visible: 22px;
+    --pile-min-h: 106px;
+  }
+
+  .site-header { height: 60px; padding: 0 16px; }
+  .brand-title  { font-size: 17px; }
+  .brand-icon   { font-size: 18px; }
+
+  .stat-pill  { padding: 4px 12px; min-width: 60px; }
+  .stat-value { font-size: 13px; }
+  .stat-label { font-size: 8px; }
+
+  .btn-ghost { font-size: 11px; padding: 6px 12px; }
+
+  .game-root      { padding: 16px 14px 32px; gap: 16px; }
+  .top-row        { gap: 8px; }
+  .pile-group     { gap: 8px; }
+  .foundations-group { gap: 8px; }
+  .tableau-row    { gap: 6px; }
+  .card-center    { font-size: 24px; }
+}
+
+/* Large phones */
+@media (max-width: 699px) {
+  :root {
+    --card-w: 60px;
+    --card-h: 86px;
+    --card-font: 12px;
+    --tableau-offset-hidden:  13px;
+    --tableau-offset-visible: 19px;
+    --pile-min-h: 92px;
+  }
+
+  .site-header { height: 56px; padding: 0 12px; }
+  .brand-title  { font-size: 15px; }
+
+
+  #statMoves { display: none; }
+
+
+  .btn-ghost span,
+  .btn-ghost {
+    font-size: 0;
+    padding: 8px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-ghost svg { width: 16px; height: 16px; font-size: 16px; display: block; }
+
+  .game-root   { padding: 12px 10px 28px; gap: 12px; }
+  .top-row     { gap: 6px; flex-wrap: nowrap; }
+
+  .pile-group.left-group      { flex-direction: row; gap: 6px; }
+  .pile-group.foundations-group { gap: 4px; }
+
+  .tableau-row { gap: 4px; }
+  .pile-label  { font-size: 7px; top: -18px; }
+  .card-center { font-size: 18px; }
+
+  .card.face-down::after { font-size: 16px; }
+}
+
+/* Small phones */
+@media (max-width: 499px) {
+  :root {
+    --card-w: 52px;
+    --card-h: 74px;
+    --card-font: 11px;
+    --tableau-offset-hidden:  12px;
+    --tableau-offset-visible: 16px;
+    --pile-min-h: 80px;
+  }
+
+  .site-header { height: 52px; }
+  .brand-title  { font-size: 13px; letter-spacing: 0.04em; }
+  .brand-icon   { font-size: 16px; }
+
+  .stat-pill  { padding: 3px 10px; min-width: 52px; }
+  .stat-value { font-size: 12px; }
+
+  .game-root       { padding: 10px 8px 24px; gap: 10px; }
+  .pile-group.foundations-group { gap: 3px; }
+  .tableau-row     { gap: 3px; }
+  .card-center     { font-size: 14px; }
+  .card-suit-small { font-size: 9px; }
+
+  .win-modal   { padding: 32px 24px; }
+  .win-title   { font-size: 32px; }
+  .win-stats   { gap: 12px; padding: 14px; }
+  .win-stat-value { font-size: 18px; }
+}
+
+
+@media (forced-colors: active) {
+  .card.face-up  { border: 2px solid ButtonText; }
+  .card.face-down { background: ButtonFace; border: 2px solid ButtonText; }
+  .pile          { border: 2px dashed ButtonText; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-header { height: 48px; }
+  .game-root   { padding: 8px 12px 16px; gap: 8px; }
+  :root {
+    --tableau-offset-visible: 14px;
+    --tableau-offset-hidden:  10px;
+  }
+}

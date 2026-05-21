@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solitaire</title>
+  <meta name="description" content="Classic Solitaire — simple, clean, playable." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="particle-field" id="particleField"></div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">♠</span>
+        <h1 class="brand-title">Solitaire</h1>
+      </div>
+
+
+      <nav class="header-stats" role="status" aria-label="Game statistics">
+        <div class="stat-pill" id="statScore">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="scoreDisplay">0</span>
+        </div>
+        <div class="stat-pill" id="statMoves">
+          <span class="stat-label">Moves</span>
+          <span class="stat-value" id="movesDisplay">0</span>
+        </div>
+        <div class="stat-pill" id="statTime">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timerDisplay">00:00</span>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-ghost" id="btnUndo" title="Undo last move" aria-label="Undo last move" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 7v6h6"/>
+            <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/>
+          </svg>
+          Undo
+        </button>
+        <button class="btn-ghost" id="btnRestart" title="New game" aria-label="Start new game">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M23 4v6h-6"/>
+            <path d="M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+          New Game
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="game-root" id="gameRoot" role="main" aria-label="Solitaire card game">
+
+
+    <section class="top-row" aria-label="Stock, waste, and foundation piles">
+
+      <div class="pile-group left-group">
+        <div class="pile stock-pile" id="stockPile" role="button" tabindex="0" aria-label="Stock pile — click to draw cards">
+          <div class="pile-label">Stock</div>
+          <div class="pile-placeholder"><span class="placeholder-suit">♠</span></div>
+        </div>
+
+        <div class="pile waste-pile" id="wastePile" aria-label="Waste pile">
+          <div class="pile-label">Waste</div>
+          <div class="pile-placeholder"><span class="placeholder-suit">♦</span></div>
+        </div>
+      </div>
+
+      <div class="pile-group foundations-group" aria-label="Foundation piles">
+        <div class="pile foundation-pile" id="foundation-0" data-foundation="0" data-suit="♠" aria-label="Spades foundation">
+          <div class="pile-label">Foundation</div>
+          <div class="pile-placeholder"><span class="placeholder-suit">♠</span></div>
+        </div>
+        <div class="pile foundation-pile" id="foundation-1" data-foundation="1" data-suit="♥" aria-label="Hearts foundation">
+          <div class="pile-label">Foundation</div>
+          <div class="pile-placeholder"><span class="placeholder-suit red">♥</span></div>
+        </div>
+        <div class="pile foundation-pile" id="foundation-2" data-foundation="2" data-suit="♦" aria-label="Diamonds foundation">
+          <div class="pile-label">Foundation</div>
+          <div class="pile-placeholder"><span class="placeholder-suit red">♦</span></div>
+        </div>
+        <div class="pile foundation-pile" id="foundation-3" data-foundation="3" data-suit="♣" aria-label="Clubs foundation">
+          <div class="pile-label">Foundation</div>
+          <div class="pile-placeholder"><span class="placeholder-suit">♣</span></div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section class="tableau-row" id="tableau" aria-label="Tableau columns">
+      <div class="tableau-col" id="tableau-0" data-column="0" aria-label="Tableau column 1"></div>
+      <div class="tableau-col" id="tableau-1" data-column="1" aria-label="Tableau column 2"></div>
+      <div class="tableau-col" id="tableau-2" data-column="2" aria-label="Tableau column 3"></div>
+      <div class="tableau-col" id="tableau-3" data-column="3" aria-label="Tableau column 4"></div>
+      <div class="tableau-col" id="tableau-4" data-column="4" aria-label="Tableau column 5"></div>
+      <div class="tableau-col" id="tableau-5" data-column="5" aria-label="Tableau column 6"></div>
+      <div class="tableau-col" id="tableau-6" data-column="6" aria-label="Tableau column 7"></div>
+    </section>
+
+  </main>
+
+
+  <div class="win-overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div class="win-modal">
+      <div class="win-confetti" id="winConfetti" aria-hidden="true"></div>
+      <div class="win-suits" aria-hidden="true">
+        <span class="ws">♠</span><span class="wh">♥</span><span class="wd">♦</span><span class="wc">♣</span>
+      </div>
+      <h2 class="win-title" id="winTitle">Victory!</h2>
+      <p class="win-subtitle">Masterfully played</p>
+      <div class="win-stats">
+        <div class="win-stat">
+          <span class="win-stat-label">Final Score</span>
+          <span class="win-stat-value" id="winScore">—</span>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Moves</span>
+          <span class="win-stat-value" id="winMoves">—</span>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Time</span>
+          <span class="win-stat-value" id="winTime">—</span>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnPlayAgain">Play Again</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

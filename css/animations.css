@@ -1,0 +1,225 @@
+/* ── background orb drift animations ──────────────────────── */
+@keyframes orbDrift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(80px, 60px) scale(1.15); }
+}
+
+@keyframes orbDrift2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-60px, -80px) scale(0.9); }
+}
+
+@keyframes orbDrift3 {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to   { transform: translate(-50%, -50%) scale(1.3); opacity: 0.1; }
+}
+
+/* slow glow pulse on the spade brand icon */
+@keyframes iconPulse {
+  0%, 100% { text-shadow: 0 0 12px var(--gold-glow); opacity: 1; }
+  50%       { text-shadow: 0 0 24px var(--gold-glow), 0 0 48px rgba(201,151,58,0.2); opacity: 0.85; }
+}
+
+/* small gold particles floating upward in the background */
+@keyframes particleFade {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  20%  { opacity: 0.6; }
+  80%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+}
+
+/* ── card animations ──────────────────────────────────────── */
+
+/* flip from face-down to face-up */
+@keyframes cardFlipIn {
+  0%   { transform: rotateY(90deg) scale(0.95); opacity: 0.3; }
+  60%  { transform: rotateY(-8deg) scale(1.02); }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+.card.flipping {
+  animation: cardFlipIn 0.38s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+
+/* dealing animation when a new game starts */
+@keyframes cardDeal {
+  0%   { transform: translateY(-30px) scale(0.9); opacity: 0; }
+  60%  { transform: translateY(4px) scale(1.01); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.card.dealing {
+  animation: cardDeal var(--deal-duration, 0.3s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--deal-delay, 0s);
+  opacity: 0;
+}
+
+/* little bounce when a card snaps into a new position */
+@keyframes cardSnap {
+  0%   { transform: scale(1.05); }
+  50%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.card.snapping { animation: cardSnap 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* smooth transition while a card is being repositioned by JS */
+.card.moving {
+  transition:
+    transform  0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+/* shake when the player tries to drop somewhere invalid */
+@keyframes shakeCard {
+  0%, 100% { transform: translateX(0); }
+  20%  { transform: translateX(-7px); }
+  40%  { transform: translateX(7px); }
+  60%  { transform: translateX(-5px); }
+  80%  { transform: translateX(5px); }
+}
+
+.card.invalid-drop { animation: shakeCard 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+/* ripple on the pile that just accepted a card */
+@keyframes dropPulse {
+  0%   { box-shadow: 0 0 0 0   rgba(201,151,58,0.5); }
+  70%  { box-shadow: 0 0 0 12px rgba(201,151,58,0); }
+  100% { box-shadow: 0 0 0 0   rgba(201,151,58,0); }
+}
+
+.pile.drop-success { animation: dropPulse 0.4s ease-out; }
+
+/* floating "+10" score popups */
+@keyframes scoreBurst {
+  0%   { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-40px) scale(1.3); opacity: 0; }
+}
+
+.score-burst {
+  position: fixed;
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px var(--gold-glow);
+  pointer-events: none;
+  z-index: 9000;
+  animation: scoreBurst 0.7s ease-out forwards;
+  white-space: nowrap;
+}
+
+/* ── win screen animations ────────────────────────────────── */
+
+@keyframes modalScale {
+  0%   { transform: scale(0.7) translateY(30px); opacity: 0; }
+  60%  { transform: scale(1.03) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(300px) rotate(var(--rot, 360deg)); opacity: 0; }
+}
+
+.confetti-piece {
+  position: absolute;
+  width: var(--w, 8px);
+  height: var(--h, 12px);
+  background: var(--color, gold);
+  top: 0;
+  left: var(--x, 50%);
+  animation: confettiFall var(--dur, 1.5s) ease-in var(--delay, 0s) forwards;
+  border-radius: 2px;
+  opacity: 0;
+}
+
+/* suits bounce in sequence on the win modal */
+@keyframes suitBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+.win-suits .ws { animation: suitBounce 1.2s ease-in-out 0.0s infinite; }
+.win-suits .wh { animation: suitBounce 1.2s ease-in-out 0.2s infinite; }
+.win-suits .wd { animation: suitBounce 1.2s ease-in-out 0.4s infinite; }
+.win-suits .wc { animation: suitBounce 1.2s ease-in-out 0.6s infinite; }
+
+/* brief gold flash when score / moves updates */
+@keyframes statFlash {
+  0%   { background: rgba(201,151,58,0.3); }
+  100% { background: var(--glass-bg); }
+}
+
+.stat-pill.updated { animation: statFlash 0.5s ease-out; }
+
+/* spin when stock pile is recycled from waste */
+@keyframes recycleRotate {
+  0%   { transform: rotate(0deg) scale(0.9); opacity: 0.5; }
+  60%  { transform: rotate(380deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+.stock-pile.recycling { animation: recycleRotate 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* card sliding out of waste */
+@keyframes wasteSlide {
+  from { transform: translateX(-20px); opacity: 0.3; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.waste-pile .card:last-child { animation: wasteSlide 0.18s ease-out; }
+
+/* empty column placeholder slowly pulses so the player notices it */
+@keyframes placeholderPulse {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.25; }
+}
+
+.tableau-col:empty::after {
+  content: '♛';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--text-muted);
+  border: 2px dashed var(--pile-border);
+  border-radius: var(--radius-pile);
+  min-height: var(--pile-min-h);
+  animation: placeholderPulse 3s ease-in-out infinite;
+  pointer-events: none;
+  line-height: var(--pile-min-h);
+  text-align: center;
+}
+
+/* gold glow when a foundation is complete (all 13 cards) */
+.foundation-pile.complete {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  animation: dropPulse 0.5s ease-out;
+}
+
+/* drag ghost follows the correct grab point */
+.card.dragging,
+.drag-ghost {
+  will-change: transform;
+  transform-origin: var(--grab-x, 50%) var(--grab-y, 50%);
+}
+
+/* keyboard focus ring uses the gold accent */
+.card:focus-visible,
+.pile:focus-visible,
+.btn-ghost:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
